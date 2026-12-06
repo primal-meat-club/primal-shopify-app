@@ -4,6 +4,7 @@
   "outputDirectory": "build",
   "git": {
     "deploymentEnabled": {
+      "main": false,
       "fix/luca-session-generation": false,
       "chore/network-access-declaration": false
     }
