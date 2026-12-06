@@ -90,6 +90,18 @@ redirect_urls = [
   "https://primal-shopify-app.vercel.app/auth/shopify/callback"
 ]
 
+[network_access]
+# Origins the app proxy pages (api.primal500.com/apps/aura) load on the storefront.
+# Shopify rejects deploys without this declaration from 2026-12-08.
+# Keep in sync with the external <script>/<link>/fetch origins in aura-shopify backend/app/api/proxy.py.
+allowed_sources = [
+  "https://cdn.tailwindcss.com",
+  "https://fonts.googleapis.com",
+  "https://fonts.gstatic.com"
+]
+# Proxy redirects stay on primal500.com, so no external navigation hosts.
+allowed_navigation_hosts = []
+
 [app_proxy]
 url = "https://api.primal500.com/apps/aura"
 subpath = "aura"
