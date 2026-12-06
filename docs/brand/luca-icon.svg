@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="80%">
+      <stop offset="0" stop-color="#2B2521"/>
+      <stop offset="1" stop-color="#0E0C0A"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC98A"/>
+      <stop offset="0.5" stop-color="#F28B3B"/>
+      <stop offset="1" stop-color="#C8431D"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9F0"/>
+      <stop offset="1" stop-color="#EADCC6"/>
+    </linearGradient>
+    <path id="bubble" d="M600 430 C 805 430, 935 545, 935 690 C 935 835, 805 945, 600 945 C 556 945, 514 940, 476 930 L 330 1005 L 365 870 C 300 826, 265 762, 265 690 C 265 545, 395 430, 600 430 Z"/>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+  <!-- horns: one crescent, middle tucked behind the bubble -->
+  <path d="M120 300 C 175 450, 360 515, 600 515 C 840 515, 1025 450, 1080 300 C 990 405, 830 440, 600 440 C 370 440, 210 405, 120 300 Z" fill="url(#ember)"/>
+  <!-- separation ring so the bubble reads cleanly over the horns -->
+  <use href="#bubble" fill="none" stroke="#1B1714" stroke-width="34" stroke-linejoin="round"/>
+  <use href="#bubble" fill="url(#cream)"/>
+  <!-- AI spark -->
+  <path d="M600 545 C 614 640, 648 674, 742 688 C 648 702, 614 736, 600 831 C 586 736, 552 702, 458 688 C 552 674, 586 640, 600 545 Z" fill="url(#ember)"/>
+</svg>
