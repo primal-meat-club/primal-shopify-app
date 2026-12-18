@@ -18,7 +18,7 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 function adminUrlForShop(shop: string): { label: string; url: string } {
   // Production Primal 500 install
   if (shop === "primal500-dev.myshopify.com" || shop === "primal500.myshopify.com") {
-    return { label: "primal500.com/admin", url: "https://primal500.com/admin" };
+    return { label: "members.primal500.com/admin", url: "https://members.primal500.com/admin" };
   }
   // Staging dev store
   if (shop === "aura-ai-shopping-assistant.myshopify.com") {
@@ -28,7 +28,7 @@ function adminUrlForShop(shop: string): { label: string; url: string } {
     };
   }
   // Unknown install — fall back to the prod admin (best guess)
-  return { label: "primal500.com/admin", url: "https://primal500.com/admin" };
+  return { label: "members.primal500.com/admin", url: "https://members.primal500.com/admin" };
 }
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
