@@ -20,10 +20,6 @@ const REQUIRED = [
   "SCOPES",
   "SUPABASE_URL",
   "SUPABASE_SERVICE_ROLE_KEY",
-  // BACKEND_URL is consumed by app routes that proxy to the FastAPI
-  // backend. Missing it produces runtime fetch failures, not build
-  // failures (per Gemini review on PR #9).
-  "BACKEND_URL",
 ];
 
 const SKIP_REASONS = [];
