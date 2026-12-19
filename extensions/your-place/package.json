@@ -1,0 +1,12 @@
+{
+  "name": "your-place",
+  "private": true,
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@preact/signals": "^2.3.1",
+    "@shopify/ui-extensions": "~2026.10.3",
+    "preact": "^10.27.0"
+  }
+}

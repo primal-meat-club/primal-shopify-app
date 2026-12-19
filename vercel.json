@@ -6,7 +6,8 @@
     "deploymentEnabled": {
       "main": false,
       "fix/luca-session-generation": false,
-      "chore/network-access-declaration": false
+      "chore/network-access-declaration": false,
+      "feat/members-page": false
     }
   }
 }
