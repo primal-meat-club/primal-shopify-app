@@ -1,0 +1,10 @@
+{
+  "heading": "Your place",
+  "member": "Member {{number}}",
+  "founder": "Founder {{number}}",
+  "held": "You have one of the 500 places.",
+  "heldFounder": "You have one of the eight founder places.",
+  "ending": "Your place is kept until {{date}}. Start an Auto Ship of $250 or more to keep it.",
+  "none": "You have no place right now. An Auto Ship of $250 or more gets you one as soon as a place is free.",
+  "button": "Choose your box"
+}

@@ -23,7 +23,8 @@ Backend (aura-shopify) reads token for Admin API calls
 
 - **OAuth Handler**: `/auth` routes handle Shopify OAuth flow
 - **Session Storage**: Tokens stored in Supabase `shopify_sessions` table
-- **Theme Extension**: Unified footer for Shopify themes
+- **Account block** (`extensions/your-place`): shows members their number and place in their Shopify account. It reads the `primal.*` customer fields that `aura-shopify` writes. After the first deploy, add it once per shop under Settings > Checkout > Customize > Orders.
+- **Tests**: `npm test`
 
 ## Database
 
