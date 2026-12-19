@@ -7,12 +7,28 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release to both shops. Off: only upload a version, which tests the access token.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-shopify-app
+  cancel-in-progress: false
 
 jobs:
   deploy:
     if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[workflow-only]') }}
     name: Deploy to Shopify
     runs-on: ubuntu-latest
+    env:
+      SHOPIFY_CLI_VERSION: '5.2.8'
+      # --allow-updates never removes an extension. Removing one is a manual step.
+      DEPLOY_MODE: ${{ github.event_name == 'workflow_dispatch' && !inputs.release && '--no-release' || '--allow-updates' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,18 +36,25 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Deploy to Shopify
-        run: npx shopify app deploy --force
+      - name: Check access token
         env:
-          SHOPIFY_CLI_PARTNERS_TOKEN: ${{ secrets.SHOPIFY_CLI_PARTNERS_TOKEN }}
-          SHOPIFY_API_KEY: ${{ secrets.SHOPIFY_API_KEY }}
-
-      - name: Deployment Summary
+          SHOPIFY_SERVICE_ACCOUNT_TOKEN: ${{ secrets.SHOPIFY_SERVICE_ACCOUNT_TOKEN }}
         run: |
-          echo "Shopify app deployed successfully!"
-          echo "Extensions: Unified Footer Theme Extension"
+          if [ -z "$SHOPIFY_SERVICE_ACCOUNT_TOKEN" ]; then
+            echo "::error::SHOPIFY_SERVICE_ACCOUNT_TOKEN is missing. Create a service account token for the app in the Shopify organization settings under Security."
+            exit 1
+          fi
+
+      - name: Deploy to Shopify
+        run: npx --yes "@shopify/cli@$SHOPIFY_CLI_VERSION" app deploy "$DEPLOY_MODE" --source-control-url "$COMMIT_URL"
+        env:
+          SHOPIFY_SERVICE_ACCOUNT_TOKEN: ${{ secrets.SHOPIFY_SERVICE_ACCOUNT_TOKEN }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+
+      - name: Deployment summary
+        run: echo "Shopify app deploy finished with $DEPLOY_MODE" >> "$GITHUB_STEP_SUMMARY"

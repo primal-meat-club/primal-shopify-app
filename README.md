@@ -56,7 +56,8 @@ See `.env.example` for required variables.
 ## Deployment
 
 - **App**: Deployed to Vercel
-- **Config**: Deployed via `shopify app deploy`
+- **Config**: `.github/workflows/deploy.yml` deploys it to both shops on every push to `main` and on every release
+- **Access token**: GitHub secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN`, valid for at most 180 days. Create a new one in the Shopify organization settings under Security, then run the workflow by hand with "Release" off. That uploads a version without changing the shops
 
 ## Related Repos
 
