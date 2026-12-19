@@ -4,7 +4,7 @@ import { Form, useActionData, useLoaderData, useNavigation, useParams, useSubmit
 import { boundary } from "@shopify/shopify-app-react-router/server";
 
 import {
-  actionResult, dateLabel, durationLabel, numberLabel, placeOf, plainError, possibleActions,
+  APPSTLE_KEEPS_CHARGING, actionResult, dateLabel, durationLabel, numberLabel, placeOf, plainError, possibleActions,
   reasonLabel, statusOf, tierLabel, timeLabel, toHistoryEntry,
   type HistoryEntry, type Tone,
 } from "../members";
@@ -244,7 +244,7 @@ export default function MemberDetail() {
           <s-unordered-list>
             <s-list-item>They get a place and can sign in again. Their number can be a different one.</s-list-item>
             <s-list-item>If no place is free, they wait for one.</s-list-item>
-            <s-list-item>An old Auto Ship stays cancelled. They need to start a new one.</s-list-item>
+            <s-list-item>An Auto Ship from the old app stays cancelled. They need to start a new one.</s-list-item>
             <s-list-item>We do not send them an email. Please tell them yourself.</s-list-item>
           </s-unordered-list>
         </Confirm>
@@ -254,10 +254,11 @@ export default function MemberDetail() {
           <s-unordered-list>
             <s-list-item>They can no longer sign in.</s-list-item>
             <s-list-item>They lose their place and their number. Someone else can get them.</s-list-item>
-            <s-list-item>Their Auto Ship is cancelled for good.</s-list-item>
+            <s-list-item>An Auto Ship from the old app is cancelled for good.</s-list-item>
+            <s-list-item>{APPSTLE_KEEPS_CHARGING}</s-list-item>
             <s-list-item>We do not send them an email.</s-list-item>
           </s-unordered-list>
-          <s-paragraph>You can bring them back later if a place is free. Their Auto Ship does not come back with them.</s-paragraph>
+          <s-paragraph>You can bring them back later if a place is free. A cancelled Auto Ship does not come back with them.</s-paragraph>
         </Confirm>
       )}
       {can.remove && (
@@ -266,7 +267,8 @@ export default function MemberDetail() {
           <s-unordered-list>
             <s-list-item>They can no longer sign in.</s-list-item>
             <s-list-item>They lose their place and their number. Someone else can get them.</s-list-item>
-            <s-list-item>Their Auto Ship is cancelled for good.</s-list-item>
+            <s-list-item>An Auto Ship from the old app is cancelled for good.</s-list-item>
+            <s-list-item>{APPSTLE_KEEPS_CHARGING}</s-list-item>
             <s-list-item>Their past orders and reviews stay. We do not send them an email.</s-list-item>
           </s-unordered-list>
         </Confirm>

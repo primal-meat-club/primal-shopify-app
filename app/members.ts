@@ -319,6 +319,10 @@ export function plainError(task: Task, { status, detail }: { status: number; det
     : "This did not work. Reload the page, check the member and try again.";
 }
 
+/** Our backend cannot see or cancel contracts that run in Appstle, so staff must. */
+export const APPSTLE_KEEPS_CHARGING =
+  "A Build Your Box subscription keeps running and keeps charging them until you cancel it in Appstle.";
+
 /** What to tell staff after an action, including what is still left to check. */
 export function actionResult(
   task: "suspend" | "remove" | "bring-back" | "resend-invite",
@@ -334,12 +338,12 @@ export function actionResult(
     }
     if (result.skipped_reason === "already_active") return { tone: "success", text: "They are already active." };
     if (result.skipped_reason) return { tone: "warning", text: "Nothing was changed. This member cannot be brought back here." };
-    return { tone: "success", text: "They are back and can sign in again. If they had an Auto Ship, it stays cancelled and they need to start a new one." };
+    return { tone: "success", text: "They are back and can sign in again. An Auto Ship from the old app stays cancelled, so they need to start a new one." };
   }
   const done = task === "suspend" ? "suspended" : "removed";
   if (result.auth_action === "ban_failed") {
     return { tone: "warning", text: `The member is ${done}, but they may still be able to sign in. Please tell the developer.` };
   }
   if (result.skipped_reason) return { tone: "success", text: `The member was already ${done}.` };
-  return { tone: "success", text: `The member is ${done}. If they had an Auto Ship, check in Shopify that it is cancelled.` };
+  return { tone: "success", text: `The member is ${done}. If they had an Auto Ship, check in Shopify that it is cancelled. ${APPSTLE_KEEPS_CHARGING}` };
 }

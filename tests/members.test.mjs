@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  ALL, EVERYONE, STATUSES, actionResult, dateLabel, durationLabel, isFiltered, placeOf, plainError,
+  ALL, APPSTLE_KEEPS_CHARGING, EVERYONE, STATUSES, actionResult, dateLabel, durationLabel, isFiltered, placeOf, plainError,
   possibleActions, selectMembers, statusOf, tierForNumber, toHistoryEntry, toMember,
 } from "../app/members.ts";
 
@@ -135,6 +135,15 @@ test("half done is not reported as done", () => {
   assert.equal(tone("bring-back", { new_status: "active", auth_action: "unban_failed" }), "warning");
   assert.equal(tone("bring-back", { new_status: "waitlisted_re_apply" }), "warning");
   assert.equal(tone("bring-back", { new_status: "suspended", skipped_reason: "not_reactivatable_status" }), "warning");
+});
+
+test("staff are told that Appstle keeps charging", () => {
+  for (const task of ["suspend", "remove"]) {
+    assert.ok(actionResult(task, { auth_action: "banned" }).text.includes(APPSTLE_KEEPS_CHARGING));
+  }
+  const page = readFileSync(new URL("../app/routes/app.members.$id.tsx", import.meta.url), "utf8");
+  assert.equal(page.split("{APPSTLE_KEEPS_CHARGING}").length - 1, 2);
+  assert.doesNotMatch(page, /Their Auto Ship is cancelled/);
 });
 
 test("an unknown status is shown, not hidden", () => {
