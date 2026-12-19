@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
   ALL, EVERYONE, STATUSES, actionResult, dateLabel, durationLabel, isFiltered, placeOf, plainError,
@@ -149,4 +149,8 @@ test("no long dashes in anything staff can read", () => {
   for (const file of [...pages.map((name) => new URL(encodeURIComponent(name), routes)), new URL("../app/members.ts", import.meta.url)]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /[\u2013\u2014]|&[mn]dash;/, file.pathname);
   }
+});
+
+test("no public page shows settings or touches the database", () => {
+  assert.equal(existsSync(new URL("../app/routes/debug.tsx", import.meta.url)), false);
 });
