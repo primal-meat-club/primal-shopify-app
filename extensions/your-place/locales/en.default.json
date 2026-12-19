@@ -1,0 +1,11 @@
+{
+  "heading": "Your seat",
+  "member": "Member {{number}}",
+  "founder": "Founder {{number}}",
+  "held": "You have one of the 500 seats.",
+  "heldFounder": "You have one of the eight founder seats.",
+  "ending": "We're holding your seat until {{date}}. To keep it, you need an Auto Ship of $250 or more running by then.",
+  "endingHelp": "Is yours paused, or did a payment fail? Open your Auto Ship to fix it. If you don't have one, choose a box.",
+  "manage": "Open my Auto Ship",
+  "choose": "Choose a box"
+}

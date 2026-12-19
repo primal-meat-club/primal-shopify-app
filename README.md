@@ -23,7 +23,8 @@ Backend (aura-shopify) reads token for Admin API calls
 
 - **OAuth Handler**: `/auth` routes handle Shopify OAuth flow
 - **Session Storage**: Tokens stored in Supabase `shopify_sessions` table
-- **Theme Extension**: Unified footer for Shopify themes
+- **Account block** (`extensions/your-place`): shows members their number and seat in their Shopify account. It reads the `primal.*` customer fields that `aura-shopify` writes. It shows nothing to anyone without a seat. It needs the scope `customer_read_customers`: after the release, open the app in each shop's admin and approve it, then add the block once per shop under Settings > Checkout > Customize > Orders.
+- **Tests**: `npm test`
 
 ## Database
 

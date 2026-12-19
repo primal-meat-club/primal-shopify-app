@@ -1,0 +1,15 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Your place"
+handle = "your-place"
+uid = "1ae186a7-7694-0351-51d9-1218f0f4f53ca2e82513"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  target = "customer-account.order-index.block.render"
+  module = "./src/YourPlace.jsx"
+
+  [[extensions.targeting]]
+  target = "customer-account.profile.block.render"
+  module = "./src/YourPlace.jsx"
