@@ -69,7 +69,8 @@ npm run deploy
 ## Deployment
 
 - **App pages**: Vercel. Pushes to `main` do not deploy (`vercel.json`), so a release is a deliberate step.
-- **Config and extensions**: `shopify app deploy`, run for both shops by `.github/workflows/deploy.yml` on every push to `main`. Put `[workflow-only]` in the commit message to skip it, for example when only pages changed.
+- **Config and extensions**: `shopify app deploy`, run for both shops by `.github/workflows/deploy.yml` on every push to `main` and on every release. Put `[workflow-only]` in the commit message to skip it, for example when only pages changed.
+- **Access token**: GitHub secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN`, valid for at most 180 days (the current one until June 17, 2027). Create a new one in the Shopify organization settings under Security, then run the workflow by hand with "Release" off. That uploads a version without changing the shops.
 
 ## Related Repos
 
