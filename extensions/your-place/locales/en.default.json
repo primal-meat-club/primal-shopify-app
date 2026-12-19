@@ -1,10 +1,11 @@
 {
-  "heading": "Your place",
+  "heading": "Your seat",
   "member": "Member {{number}}",
   "founder": "Founder {{number}}",
-  "held": "You have one of the 500 places.",
-  "heldFounder": "You have one of the eight founder places.",
-  "ending": "Your place is kept until {{date}}. Start an Auto Ship of $250 or more to keep it.",
-  "none": "You have no place right now. An Auto Ship of $250 or more gets you one as soon as a place is free.",
-  "button": "Choose your box"
+  "held": "You have one of the 500 seats.",
+  "heldFounder": "You have one of the eight founder seats.",
+  "ending": "We're holding your seat until {{date}}. To keep it, you need an Auto Ship of $250 or more running by then.",
+  "endingHelp": "Is yours paused, or did a payment fail? Open your Auto Ship to fix it. If you don't have one, choose a box.",
+  "manage": "Open my Auto Ship",
+  "choose": "Choose a box"
 }

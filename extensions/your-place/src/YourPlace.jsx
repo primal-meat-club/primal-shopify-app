@@ -4,6 +4,7 @@ import { placeView } from "./place.js";
 
 const API = "shopify://customer-account/api/2026-10/graphql.json";
 const BOXES = "https://primal500.com/pages/boxes";
+const AUTO_SHIP = "https://primal500.com/apps/subscriptions";
 const QUERY = `query YourPlace {
   customer {
     number: metafield(namespace: "primal", key: "member_number") { value }
@@ -50,6 +51,7 @@ function YourPlace({ view }) {
       day: "numeric",
       year: "numeric",
       timeZone: "UTC",
+      inExtensionLocale: true,
     });
   const say = ([key, values]) =>
     i18n.translate(
@@ -60,10 +62,18 @@ function YourPlace({ view }) {
   return (
     <s-section heading={i18n.translate("heading")}>
       <s-stack direction="block" gap="base">
-        {view.title && <s-text type="strong">{say(view.title)}</s-text>}
+        <s-text type="strong">{say(view.title)}</s-text>
         <s-paragraph>{say(view.text)}</s-paragraph>
-        {view.offerBox && (
-          <s-button href={BOXES}>{i18n.translate("button")}</s-button>
+        {view.ending && (
+          <>
+            <s-paragraph>{i18n.translate("endingHelp")}</s-paragraph>
+            <s-stack direction="inline" gap="base">
+              <s-button href={AUTO_SHIP}>{i18n.translate("manage")}</s-button>
+              <s-button href={BOXES} variant="secondary">
+                {i18n.translate("choose")}
+              </s-button>
+            </s-stack>
+          </>
         )}
       </s-stack>
     </s-section>
