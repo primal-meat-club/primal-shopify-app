@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@shopify/api-codegen-preset": "^1.1.1",
-    "@shopify/app-bridge-ui-types": "^0.2.1",
+    "@shopify/polaris-types": "^2.0.0",
     "@types/eslint": "^9.6.1",
     "@types/node": "^22.2.0",
     "@types/react": "^18.2.31",

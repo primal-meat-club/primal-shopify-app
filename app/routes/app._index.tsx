@@ -1,64 +1,42 @@
-import type {
-  HeadersFunction,
-  LoaderFunctionArgs,
-} from "react-router";
+import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { useLoaderData } from "react-router";
-import { authenticate } from "../shopify.server";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 
-/**
- * Map a Shopify shop domain to its corresponding management URL.
- *
- * This embedded app provides the Shopify OAuth bridge, scopes, tokens,
- * webhooks, and app proxy. All actual operator UI (members, leads,
- * subscriptions, Coach Chris configuration) lives in the Luca admin
- * app keyed off the shop domain. This embedded admin only needs to
- * point the operator to the right place.
- */
-function adminUrlForShop(shop: string): { label: string; url: string } {
-  // Production Primal 500 install
-  if (shop === "primal500-dev.myshopify.com" || shop === "primal500.myshopify.com") {
-    return { label: "members.primal500.com/admin", url: "https://members.primal500.com/admin" };
-  }
-  // Staging dev store
-  if (shop === "aura-ai-shopping-assistant.myshopify.com") {
-    return {
-      label: "aura-shopify-assistant.vercel.app/admin",
-      url: "https://aura-shopify-assistant.vercel.app/admin",
-    };
-  }
-  // Unknown install — fall back to the prod admin (best guess)
-  return { label: "members.primal500.com/admin", url: "https://members.primal500.com/admin" };
-}
+import { adminForShop } from "../backend.server";
+import { authenticate } from "../shopify.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const { label, url } = adminUrlForShop(session.shop);
-  return { shop: session.shop, adminLabel: label, adminUrl: url };
+  return { adminUrl: adminForShop(session.shop) };
 };
 
 export default function Index() {
-  const { shop, adminLabel, adminUrl } = useLoaderData<typeof loader>();
+  const { adminUrl } = useLoaderData<typeof loader>();
 
   return (
-    <s-page heading="Luca AI Shopping Assistant">
-      <s-section heading="Manage this app">
-        <s-paragraph>
-          This app handles the Shopify OAuth bridge, webhooks, and app
-          proxy for <s-text>{shop}</s-text>. All operator tools — members,
-          leads, subscriptions, Coach Chris configuration — live in the
-          Luca admin.
-        </s-paragraph>
-        <s-paragraph>
-          <s-link href={adminUrl} target="_top">
-            Manage at {adminLabel} →
-          </s-link>
-        </s-paragraph>
+    <s-page heading="Primal 500" inlineSize="small">
+      <s-section heading="Members">
+        <s-stack gap="base">
+          <s-paragraph>Find a member, add a new one, or suspend, remove and bring back members.</s-paragraph>
+          <s-stack direction="inline">
+            <s-button variant="primary" href="/app/members">Open members</s-button>
+          </s-stack>
+        </s-stack>
+      </s-section>
+      <s-section heading="Everything else">
+        {adminUrl ? (
+          <s-stack gap="base">
+            <s-paragraph>Leads, orders, Auto Ships, private chefs, reviews and videos are still in the old admin. It asks you to sign in.</s-paragraph>
+            <s-link href={adminUrl} target="_blank">Open the old admin</s-link>
+          </s-stack>
+        ) : (
+          <s-paragraph>This shop is not connected to the member system.</s-paragraph>
+        )}
       </s-section>
     </s-page>
   );
 }
 
-export const headers: HeadersFunction = (headersArgs) => {
-  return boundary.headers(headersArgs);
-};
+export const meta = () => [{ title: "Primal 500" }];
+
+export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);
