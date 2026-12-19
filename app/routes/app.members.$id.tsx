@@ -36,7 +36,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   const say = (tone: "success" | "warning" | "critical", text: string) => ({ tone, text });
 
   if (task === "update") {
-    // Only what was changed: the backend wants both names as soon as one of them is sent.
+    // Only what was changed. The backend fills in the rest and keeps it as it is.
     const changes = Object.fromEntries(
       ["first_name", "last_name", "email"]
         .filter((name) => field(name) !== field(`old_${name}`))
