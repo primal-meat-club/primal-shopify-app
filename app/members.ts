@@ -301,7 +301,7 @@ export function plainError(task: Task, { status, detail }: { status: number; det
   }
   if (status === 401) return "Your Shopify sign-in has run out. Reload the page and try again.";
   if (status === 403 && detail === "unknown shop") return "This shop is not connected to the member system.";
-  if (status === 403) return "You are not allowed to do this here. An owner can do it in the old admin.";
+  if (status === 403) return "You are not allowed to do this. Ask a store owner.";
   if (status === 404 && task !== "create") return "This member no longer exists. Go back to the list and reload it.";
   if (task === "create") {
     if (status === 409 && /seats|limit/i.test(detail)) return "All places are taken. Free a place first.";

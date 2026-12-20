@@ -36,7 +36,7 @@ The page only shows and asks. Every membership rule lives in the backend (`aura-
 - **Which backend**: one app serves both shops, so the shop decides. The list is in `app/backend.server.ts`. A shop that is not in it gets an error, never production.
 - **What the backend needs**: its `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET` and `SHOPIFY_STORE_DOMAIN` must belong to this app and that shop.
 
-Admins, leads, orders and everything else stay in the old admin. The app's home page links to it.
+Orders and customers are in the Shopify admin itself, Auto Ships in the Appstle app and reviews in the Judge.me app. The app's home page links to them. The old member site only forwards to the shop now.
 
 ## Database
 
