@@ -1,16 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { adminForShop, backendForShop, callBackend, rawSessionToken } from "../app/backend.server.ts";
+import { backendForShop, callBackend, rawSessionToken } from "../app/backend.server.ts";
 
 const REAL = "primal500-dev.myshopify.com";
 const STAGING = "aura-ai-shopping-assistant.myshopify.com";
 const answer = (status, body) => new Response(JSON.stringify(body), { status });
 
-test("each shop has its own backend and its own old admin", () => {
+test("each shop has its own backend", () => {
   assert.equal(backendForShop(REAL), "https://api.primal500.com");
   assert.equal(backendForShop(STAGING), "https://api-staging.primal500.com");
-  assert.equal(adminForShop(REAL), "https://members.primal500.com/admin");
-  assert.equal(adminForShop(STAGING), "https://members-staging.primal500.com/admin");
+});
+
+test("nothing links to the old member site, which only forwards now", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const files = ["README.md", "shopify.app.toml"];
+  for (const dir of ["app", "app/routes", "extensions/your-place/src"]) {
+    for (const name of await readdir(new URL(`../${dir}/`, import.meta.url)).catch(() => [])) {
+      if (/\.(ts|tsx|mjs|js|jsx)$/.test(name)) files.push(`${dir}/${name}`);
+    }
+  }
+  for (const file of files) {
+    const text = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /members(-staging)?\.primal500\.com/, file);
+  }
 });
 
 test("an unknown shop gets nothing, least of all production", async () => {
@@ -20,7 +32,6 @@ test("an unknown shop gets nothing, least of all production", async () => {
   ];
   for (const shop of unknown) {
     assert.equal(backendForShop(shop), null, shop);
-    assert.equal(adminForShop(shop), null, shop);
     const result = await callBackend({ shop, token: "t" }, "/x", { fetcher: () => assert.fail("was called") });
     assert.deepEqual([result.ok, result.status], [false, 403], shop);
   }

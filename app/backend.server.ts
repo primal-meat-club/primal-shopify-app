@@ -4,15 +4,9 @@
  * One app configuration serves both shops, so the shop in the session decides which backend is
  * asked. A shop that is not listed is refused. It never falls back to production.
  */
-const SHOPS: Record<string, { backend: string; admin: string }> = {
-  "primal500-dev.myshopify.com": {
-    backend: "https://api.primal500.com",
-    admin: "https://members.primal500.com/admin",
-  },
-  "aura-ai-shopping-assistant.myshopify.com": {
-    backend: "https://api-staging.primal500.com",
-    admin: "https://members-staging.primal500.com/admin",
-  },
+const SHOPS: Record<string, { backend: string }> = {
+  "primal500-dev.myshopify.com": { backend: "https://api.primal500.com" },
+  "aura-ai-shopping-assistant.myshopify.com": { backend: "https://api-staging.primal500.com" },
 };
 
 // Suspending or removing somebody also cancels their Auto Ship in Shopify, which takes a moment.
@@ -25,11 +19,6 @@ export type BackendResult<T> =
 
 export function backendForShop(shop: string): string | null {
   return Object.hasOwn(SHOPS, shop) ? SHOPS[shop].backend : null;
-}
-
-/** The old admin, for everything this app does not do. */
-export function adminForShop(shop: string): string | null {
-  return Object.hasOwn(SHOPS, shop) ? SHOPS[shop].admin : null;
 }
 
 /**
