@@ -9,7 +9,14 @@ embedded = true
 automatically_update_urls_on_dev = true
 
 [webhooks]
-# Keep payloads aligned with the backend webhook compatibility suite.
+# This pin controls delivery to both shops independently of the Admin client.
+# On staging (Oct 6, 2026), REST subscriptions inherited this pin despite
+# registration via Admin 2026-07. Verify the delivery header for GraphQL topics.
+# Shopify retired 2025-10 on Oct 16, 2026 and fell forward to 2026-01.
+# The July payload omits checkouts/update.id and orders/*.checkout_id.
+# Verified against aura-shopify afada830, deployed on both environments:
+# backend/tests/unit/test_webhook_payload_versions.py covers routed handlers.
+# Repeat the backend checks before changing this payload contract.
 api_version = "2026-07"
 
   [[webhooks.subscriptions]]
