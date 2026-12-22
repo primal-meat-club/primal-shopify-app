@@ -1,4 +1,5 @@
-import { Session, shopifyApi, ApiVersion } from "@shopify/shopify-api";
+import { apiVersion } from "./api-version";
+import { Session, shopifyApi } from "@shopify/shopify-api";
 import { SessionStorage } from "@shopify/shopify-app-session-storage";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { createSessionFetch } from "./session-generation.server";
@@ -62,7 +63,7 @@ export class SupabaseSessionStorage implements SessionStorage {
         apiSecretKey: this.apiSecret,
         scopes: [],
         hostName: session.shop,
-        apiVersion: ApiVersion.October25,
+        apiVersion,
         isEmbeddedApp: true,
       });
 

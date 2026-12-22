@@ -9,14 +9,15 @@ embedded = true
 automatically_update_urls_on_dev = true
 
 [webhooks]
-# App-specific subscriptions use this version. aura-shopify's REST-registered subscriptions
-# inherit it too: on staging (6 Oct 2026) they delivered 2025-10 payloads although the backend
-# registers them through the 2026-07 Admin URL. Shopify's docs disagree about GraphQL-created
-# ones (the backend's METAOBJECTS_* etc.); none has delivered yet, so read their
-# X-Shopify-API-Version header. 2025-10 is retired on 2026-10-16; Shopify then falls forward
-# to 2026-01. Move to 2026-07 only after the next aura release is live and its handlers are
-# validated against 2026-07 payloads (that version removes checkout `id` and order `checkout_id`).
-api_version = "2025-10"
+# This pin controls delivery to both shops independently of the Admin client.
+# On staging (Oct 6, 2026), REST subscriptions inherited this pin despite
+# registration via Admin 2026-07. Verify the delivery header for GraphQL topics.
+# Shopify retired 2025-10 on Oct 16, 2026 and fell forward to 2026-01.
+# The July payload omits checkouts/update.id and orders/*.checkout_id.
+# Verified against aura-shopify afada830, deployed on both environments:
+# backend/tests/unit/test_webhook_payload_versions.py covers routed handlers.
+# Repeat the backend checks before changing this payload contract.
+api_version = "2026-07"
 
   [[webhooks.subscriptions]]
   topics = [ "app/uninstalled" ]
